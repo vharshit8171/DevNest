@@ -106,11 +106,10 @@ export default function PostsHeader({
               aria-controls={POSTS_PANEL_ID}
               tabIndex={isActive ? 0 : -1}
               onClick={() => onTabChange(tab)}
-              className={`relative shrink-0 cursor-pointer overflow-hidden rounded-md border px-5.5 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                isActive
+              className={`relative shrink-0 cursor-pointer overflow-hidden rounded-md border px-5.5 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${isActive
                   ? "border-transparent text-white shadow-md"
                   : "border-border bg-card text-muted-foreground hover:border-primary/25 hover:text-foreground"
-              }`}
+                }`}
             >
               {isActive && (
                 <span className="gradient-accent-diagonal absolute inset-0 rounded-md" />

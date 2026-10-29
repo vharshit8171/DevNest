@@ -86,14 +86,14 @@ export interface Post {
 }
 
 export type Project = {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  technologies: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  status?: string;
+    id: string;
+    title: string;
+    description: string;
+    image: string;
+    technologies: string[];
+    githubUrl?: string;
+    liveUrl?: string;
+    status?: string;
 };
 
 
@@ -146,3 +146,77 @@ export type Feed = {
 
     bookmarked?: boolean;
 };
+
+
+
+export const EXPLORE_TABS = [
+    "For you",
+    "Topics",
+    "People",
+    "Communities",
+    "Projects",
+] as const;
+
+export type ExploreTab = (typeof EXPLORE_TABS)[number];
+
+export type IconName =
+    | "search"
+    | "sliders"
+    | "arrow"
+    | "sparkles"
+    | "users"
+    | "code"
+    | "layers"
+    | "plus"
+    | "chevron"
+    | "check"
+    | "globe";
+
+export interface ExploreTopic {
+    id: string;
+    name: string;
+    tag: string;
+    detail: string;
+    activity: string;
+    icon: string;
+    tint: string;
+}
+
+export interface ExplorePerson {
+    id: string;
+    name: string;
+    handle: string;
+    role: string;
+    initials: string;
+    tint: string;
+}
+
+export interface ExploreCommunity {
+    id: string;
+    name: string;
+    detail: string;
+    members: string;
+    initials: string;
+    tint: string;
+    topics: string;
+}
+
+export interface ExploreProject {
+    id: string;
+    name: string;
+    detail: string;
+    meta: string;
+    initials: string;
+    tint: string;
+}
+
+export const TRENDING_TAGS = [
+    "#buildinpublic",
+    "#webdev",
+    "#opensource",
+    "#uidesign",
+    "#javascript",
+    "#career",
+] as const;
+
+export type TrendingTag = (typeof TRENDING_TAGS)[number];

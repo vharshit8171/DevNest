@@ -13,7 +13,7 @@ export default function HomeFeed() {
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-3 lg:grid-cols-[minmax(0,1fr)_320px]">
       <section className="min-w-0">
-        <div className="sticky top-20 z-30 -mx-2 mb-5 border-b border-border/60 bg-card px-3 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-md sm:border sm:px-4 sm:shadow-sm">
+        <div className="sticky top-20 z-30 -mx-2 mb-3 border-b border-border/60 bg-card px-3 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-md sm:border sm:px-4 sm:shadow-sm">
           <FeedToolbar activeTab={activeTab} onTabChange={setActiveTab} />
         </div>
 

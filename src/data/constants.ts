@@ -416,3 +416,130 @@ export const suggestedUsers = [
     avatar: "/images/avatars/avatar-4.jpg",
   },
 ];
+
+
+import type {
+  ExploreTopic,
+  ExplorePerson,
+  ExploreCommunity,
+  ExploreProject,
+} from "@/types/types";
+
+export { EXPLORE_TABS, TRENDING_TAGS } from "@/types/types";
+export type { ExploreTab, IconName, TrendingTag } from "@/types/types";
+
+export const topics: ExploreTopic[] = [
+  {
+    id: "artificial-intelligence",
+    name: "Artificial Intelligence",
+    tag: "#ai-ml",
+    detail: "Build what's next with AI",
+    activity: "2.4k exploring",
+    icon: "✳",
+    tint: "from-cyan-500/20 to-blue-600/10",
+  },
+  {
+    id: "react-frontend",
+    name: "React & Frontend",
+    tag: "#react",
+    detail: "Interfaces, patterns & tools",
+    activity: "1.8k exploring",
+    icon: "◉",
+    tint: "from-sky-500/20 to-indigo-600/10",
+  },
+  {
+    id: "open-source",
+    name: "Open Source",
+    tag: "#opensource",
+    detail: "Make something together",
+    activity: "986 exploring",
+    icon: "⌘",
+    tint: "from-violet-500/20 to-fuchsia-600/10",
+  },
+  {
+    id: "typescript",
+    name: "TypeScript",
+    tag: "#typescript",
+    detail: "Types that make sense",
+    activity: "742 exploring",
+    icon: "TS",
+    tint: "from-blue-500/20 to-cyan-600/10",
+  },
+];
+
+export const people: ExplorePerson[] = [
+  {
+    id: "maya-patel",
+    name: "Maya Patel",
+    handle: "@mayacodes",
+    role: "Frontend engineer",
+    initials: "MP",
+    tint: "from-rose-500 to-orange-400",
+  },
+  {
+    id: "jordan-lee",
+    name: "Jordan Lee",
+    handle: "@jordandev",
+    role: "Building in public",
+    initials: "JL",
+    tint: "from-indigo-500 to-blue-400",
+  },
+  {
+    id: "sam-rivera",
+    name: "Sam Rivera",
+    handle: "@sam.builds",
+    role: "Open-source maker",
+    initials: "SR",
+    tint: "from-emerald-500 to-teal-400",
+  },
+];
+
+export const communities: ExploreCommunity[] = [
+  {
+    id: "frontend-foundry",
+    name: "Frontend Foundry",
+    detail: "A home for people who love the details.",
+    members: "8.2k",
+    initials: "FF",
+    tint: "from-blue-600 to-violet-600",
+    topics: "React · CSS · UI",
+  },
+  {
+    id: "backend-foundry",
+    name: "Backend Foundry",
+    detail: "A home for people who love the details.",
+    members: "8.2k",
+    initials: "FF",
+    tint: "from-blue-600 to-violet-600",
+    topics: "React · CSS · UI",
+  },
+  {
+    id: "indie-dev-circle",
+    name: "Indie Dev Circle",
+    detail: "Ship small, learn fast, build together.",
+    members: "3.6k",
+    initials: "ID",
+    tint: "from-cyan-600 to-blue-600",
+    topics: "Startups · Products",
+  },
+];
+
+export const Exploreprojects: ExploreProject[] = [
+  {
+    id: "tiny-tools-week",
+    name: "Tiny Tools Week",
+    detail: "Create a small tool that makes a developer's day easier.",
+    meta: "Community challenge · 4 days left",
+    initials: "TW",
+    tint: "from-violet-600 to-blue-600",
+  },
+  {
+    id: "good-first-issue",
+    name: "Good First Issue",
+    detail:
+      "Find a welcoming open-source issue and make your first contribution.",
+    meta: "Open-source sprint · 126 contributors",
+    initials: "GI",
+    tint: "from-cyan-600 to-teal-500",
+  },
+];
