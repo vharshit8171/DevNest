@@ -3,8 +3,6 @@
 import { useState } from "react";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
-import Select from "../ui/Select";
-import Toggle from "../ui/Toggle";
 import Button from "../ui/Button";
 import Image from "next/image";
 import {
@@ -14,6 +12,8 @@ import {
   User,
   UsersRound,
   XCircle,
+  Flag,
+  Phone,
 } from "lucide-react";
 
 interface BasicInfoFormProps {
@@ -45,12 +45,11 @@ function GoogleIcon({ size = 26 }: { size?: number }) {
 
 export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
   const [fullName, setFullName] = useState("");
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [bio, setBio] = useState("");
-  const [role, setRole] = useState("");
   const [location, setLocation] = useState("");
-  const [experience, setExperience] = useState("");
-  const [openToWork, setOpenToWork] = useState(false);
+  const [nationality, setNationality] = useState("");
+  const [contactNumber, setContactNumber] = useState("");
 
   return (
     <div className="flex flex-col gap-6">
@@ -128,11 +127,11 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
         />
 
         <Input
-          label="Username"
+          label="Email"
           required
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          placeholder="Username"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
           icon={<AtSign size={19} strokeWidth={1.5} />}
         />
       </div>
@@ -148,27 +147,12 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <Select
-          label="Role / Title"
-          required
-          value={role}
-          onChange={setRole}
-          options={[
-            "Full Stack Developer",
-            "Frontend Developer",
-            "Backend Developer",
-            "UI/UX Designer",
-            "DevOps Engineer",
-            "Product Manager",
-          ]}
-        />
-
         <Input
-          label="Location"
+          label="Address / Location"
           required
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-          placeholder="Enter location"
+          placeholder="Enter your location"
           icon={<MapPin size={19} strokeWidth={1.5} />}
           rightElement={
             location ? (
@@ -183,36 +167,23 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
             ) : null
           }
         />
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Select
-          label="Experience Level"
+        <Input
+          label="Nationality"
           required
-          value={experience}
-          onChange={setExperience}
-          options={[
-            "0 - 1 Years",
-            "1 - 2 Years",
-            "2 - 3 Years",
-            "3 - 5 Years",
-            "5+ Years",
-          ]}
+          value={nationality}
+          onChange={(e) => setNationality(e.target.value)}
+          placeholder="Enter your nationality"
+          icon={<Flag size={19} strokeWidth={1.5} />}
         />
 
-        <div className="flex flex-col gap-2">
-          <label className="text-[13.5px] font-medium text-foreground">
-            Open to Opportunities
-          </label>
-
-          <div className="h-11 font-semibold flex items-center">
-            <Toggle
-              checked={openToWork}
-              onChange={setOpenToWork}
-              label="Let others know you're open to work"
-            />
-          </div>
-        </div>
+        <Input
+          label="Contact Number"
+          value={contactNumber}
+          onChange={(e) => setContactNumber(e.target.value)}
+          placeholder="Enter your contact number"
+          icon={<Phone size={19} strokeWidth={1.5} />}
+        />
       </div>
 
       <div className="flex justify-end pt-5 mt-0.5 border-t border-border">

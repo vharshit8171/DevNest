@@ -1,10 +1,10 @@
-import { Navbar } from "@/components/home/Navbar";
 import { Hero } from "@/components/home/Hero";
-import { FeaturesSection } from "@/components/home/FeaturesSection";
+import { Footer } from "@/components/home/Footer";
+import { Navbar } from "@/components/home/Navbar";
+import { CtaBanner } from "@/components/home/CtaBanner";
 import { StatsBar } from "@/components/home/StatsBar";
-import {CommunitySection} from "@/components/home/CommunitySection";
-import {CtaBanner} from "@/components/home/CtaBanner";
-import {Footer} from "@/components/home/Footer";
+import { CommunitySection } from "@/components/home/CommunitySection";
+import { FeaturesSection } from "@/components/home/FeaturesSection";
 
 export default function Home() {
   return (

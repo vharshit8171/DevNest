@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export function CtaBanner() {
   return (
@@ -81,10 +82,12 @@ export function CtaBanner() {
           </div>
 
           <div className="w-full md:ml-auto md:w-auto md:shrink-0">
-            <button className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[7px] bg-linear-to-r from-(--accent-from) to-(--accent-to) px-12 py-3.5 text-md font-medium text-white shadow-[0_8px_30px_-6px_rgba(99,102,241,0.45)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_8px_36px_-6px_rgba(99,102,241,0.65)] active:scale-[0.98]">
-              Join DevNest
-              <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </button>
+            <Link href="/sign-in" passHref>
+              <button className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[7px] bg-linear-to-r from-(--accent-from) to-(--accent-to) px-12 py-3.5 text-md font-medium text-white shadow-[0_8px_30px_-6px_rgba(99,102,241,0.45)] transition-all duration-200 hover:brightness-110 hover:shadow-[0_8px_36px_-6px_rgba(99,102,241,0.65)] active:scale-[0.98]">
+                Join DevNest
+                <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
+              </button>
+            </Link>
           </div>
         </div>
       </div>

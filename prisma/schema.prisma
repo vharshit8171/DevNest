@@ -13,20 +13,42 @@ enum ReactionType {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  clerkId   String   @unique
-  username  String?  @unique
-  name      String?
-  email     String?  @unique
-  imageUrl  String?
-  bio       String?  @db.Text
+  id       String  @id @default(cuid())
+  clerkId  String  @unique
+  name     String?
+  email    String  @unique
+  imageUrl String?
+
+  bio           String? @db.Text
+  address       String?
+  nationality   String?
+  contactNumber String?
+
+  role       String?
+  status     String?
+  experience String?
+  headline   String?
+  about      String? @db.Text
+
+  skills    String[] @default([])
+  interests String[] @default([])
+  imageUrls String[] @default([])
+
+  portfolioUrl String?
+  githubUrl    String?
+  linkedinUrl  String?
+  twitterUrl   String?
+  youtubeUrl   String?
+
+  profileComplete Boolean @default(false)
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  posts       Post[]
-  comments    Comment[]
-  reactions   Reaction[]
-  savedPosts  SavedPost[]
+  posts      Post[]
+  comments   Comment[]
+  reactions  Reaction[]
+  savedPosts SavedPost[]
 }
 
 model Post {
@@ -39,9 +61,9 @@ model Post {
   authorId String
   author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
-  comments   Comment[]
-  reactions  Reaction[]
-  savedBy    SavedPost[]
+  comments  Comment[]
+  reactions Reaction[]
+  savedBy   SavedPost[]
 
   @@index([createdAt])
   @@index([authorId, createdAt])

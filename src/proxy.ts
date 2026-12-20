@@ -2,6 +2,7 @@ import { clerkMiddleware } from '@clerk/nextjs/server';
 
 export default clerkMiddleware();
 
+// One important distinction: this code does not automatically make /feed or /manage-profile private. We'll implement actual access control separately.
 export const config = {
   matcher: [
     // Skip Next.js internals and all static files, unless found in search params

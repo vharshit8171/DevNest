@@ -14,7 +14,7 @@ interface AboutYouFormProps {
 
 export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
   const [role, setRole] = useState("");
-  const [location, setLocation] = useState("");
+  const [status, setStatus] = useState("");
   const [experience, setExperience] = useState("");
   const [headline, setHeadline] = useState("");
   const [about, setAbout] = useState("");
@@ -61,12 +61,18 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
         />
       </div>
 
-      <Input
-        label="Location"
+      <Select
+        label="Current Status"
         required
-        value={location}
-        onChange={(e) => setLocation(e.target.value)}
-        placeholder="Enter your location"
+        value={status}
+        onChange={setStatus}
+        options={[
+          "Student",
+          "Working Professional",
+          "Freelancer",
+          "Looking for Opportunities",
+          "Other",
+        ]}
       />
 
       <div className="flex flex-col gap-2">
@@ -82,12 +88,11 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
           value={experience}
           onChange={setExperience}
           options={[
-            "0 – 1 Years",
-            "1 – 2 Years",
-            "2 – 3 Years",
-            "3 – 5 Years",
+            "0 - 1 Years",
+            "1 - 2 Years",
+            "2 - 3 Years",
+            "3 - 5 Years",
             "5+ Years",
-            "10+ Years",
           ]}
         />
       </div>
