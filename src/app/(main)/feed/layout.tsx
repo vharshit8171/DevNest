@@ -1,11 +1,15 @@
 import { Navbar } from "@/components/home/Navbar";
+import { requireOnboardedUser } from "@/lib/auth";
 import HomeSidebar from "@/components/feed/home/HomeSidebar";
 
-export default function FeedLayout({
+export default async function FeedLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Allow access only to authenticated users who have a DevNest database profile.
+  await requireOnboardedUser();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar showAvatar />
