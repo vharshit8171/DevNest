@@ -17,7 +17,7 @@ export function ProfileTabs({ activeTab, onChange }: ProfileTabsProps) {
               key={tab.value}
               type="button"
               onClick={() => onChange(tab.value)}
-              className={`relative px-2 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 cursor-pointer focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-lg ${
+              className={`relative px-2 py-2.5 text-md font-semibold transition-all duration-200 focus-visible:outline-2 cursor-pointer focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 isActive
                   ? "text-foreground shadow-md shadow-black/5"
                   : "text-muted-foreground hover:bg-card/60 hover:text-foreground dark:hover:bg-background/40"
@@ -27,7 +27,7 @@ export function ProfileTabs({ activeTab, onChange }: ProfileTabsProps) {
               <span className="relative z-10">{tab.label}</span>
 
               {isActive && (
-                <span className="gradient-accent absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full" />
+                <span className="gradient-accent absolute inset-x-6 -bottom-0.5 h-0.5 rounded-full" />
               )}
             </button>
           );

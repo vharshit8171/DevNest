@@ -39,6 +39,33 @@ export interface FooterColumn {
 
 // ------------- PROFILE TYPES ----------------
 
+
+export type UserProfile = {
+    id: string;
+    name: string;
+    email: string;
+    imageUrl: string | null;
+    bio: string;
+    address: string;
+    nationality: string;
+    contactNumber: string | null;
+    role: string;
+    status: string;
+    experience: string;
+    headline: string | null;
+    about: string;
+    skills: string[];
+    interests: string[];
+    imageUrls: string[];
+    portfolioUrl: string | null;
+    githubUrl: string | null;
+    linkedinUrl: string | null;
+    twitterUrl: string | null;
+    youtubeUrl: string | null;
+    createdAt: string;
+    updatedAt: string;
+};
+
 export interface ProfileStats {
     value: string;
     label: string;

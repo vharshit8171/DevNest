@@ -1,24 +1,16 @@
-import {
-  BriefcaseBusiness,
-  Check,
-  CheckCircle2,
-  MapPin,
-  MessageCircle,
-  UserRoundPlus,
-} from "lucide-react";
 import Image from "next/image";
+import type { UserProfile } from "@/types/types";
+import { EditProfile } from "@/components/public-profile/EditProfile";
+import { BriefcaseBusiness, Check, MapPin, MessageCircle, UserRoundPlus, } from "lucide-react";
 
-export type ProfileHeaderProps = {
+type ProfileHeaderProps = {
+  profile: UserProfile;
   isFollowing: boolean;
   onMessage: () => void;
   onToggleFollow: () => void;
 };
 
-export function ProfileHeader({
-  isFollowing,
-  onMessage,
-  onToggleFollow,
-}: ProfileHeaderProps) {
+export function ProfileHeader({ profile, isFollowing, onMessage, onToggleFollow, }: ProfileHeaderProps) {
   return (
     <section className="relative overflow-hidden border-b border-border">
       <Image
@@ -29,12 +21,12 @@ export function ProfileHeader({
         className="object-cover"
       />
 
-      <div className="relative flex flex-col gap-4.5 px-5 py-7 sm:flex-row sm:items-center sm:px-9 sm:py-7 lg:px-12">
+      <div className="relative flex flex-col gap-5 px-5 py-7 sm:flex-row sm:items-center sm:px-9 lg:px-12">
         <div className="mx-auto shrink-0 sm:mx-0">
-          <div className="size-32 overflow-hidden rounded-full border-4 border-card bg-muted shadow-sm sm:size-36 lg:size-42">
+          <div className="size-32 overflow-hidden rounded-full border-4 border-card bg-muted shadow-sm sm:size-36 lg:size-40">
             <Image
-              src="/images/avatars/avatar-4.jpg"
-              alt="DevNest"
+              src={profile.imageUrl ?? "/images/avatars/avatar-4.jpg"}
+              alt={profile.name}
               width={170}
               height={170}
               priority
@@ -44,51 +36,41 @@ export function ProfileHeader({
         </div>
 
         <div className="min-w-0 flex-1 text-center sm:text-left">
-          <div className="flex flex-col gap-1">
-            <h1 className="truncate text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Harshit Verma
-            </h1>
-            <p className="text-base font-medium text-foreground sm:text-lg">
-              @harshit_verma
-            </p>
-          </div>
+          <h1 className="truncate text-3xl font-bold tracking-tight text-foreground">
+            {profile.name}
+          </h1>
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm font-semibold text-foreground sm:justify-start sm:text-base">
+          {profile.headline && (
+            <p className="mt-1 text-base font-medium text-foreground">
+              {profile.headline}
+            </p>
+          )}
+
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-sm font-semibold text-foreground sm:justify-start">
             <span className="inline-flex items-center gap-1.5">
               <BriefcaseBusiness className="size-4" />
-              Full Stack Developer
+              {profile.role}
             </span>
 
             <span className="hidden text-border sm:inline">•</span>
 
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-4" />
-              Aligarh, India
-            </span>
-          </div>
-
-          <div className="mt-3 flex justify-center sm:justify-start">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/70 bg-emerald-950/45 px-3 py-1 text-sm font-semibold text-emerald-200 shadow-[0_0_14px_rgba(16,185,129,0.18)] backdrop-blur-md transition-all duration-200 hover:border-emerald-300 hover:bg-emerald-950/55 hover:shadow-[0_0_18px_rgba(16,185,129,0.24)]">
-              <CheckCircle2 className="size-4" />
-              Open to work
+              {profile.address}
             </span>
           </div>
         </div>
 
-        <div className="mt-28 flex shrink-0 justify-center gap-3 sm:flex-col sm:items-stretch lg:flex-row lg:items-center">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-2.5 sm:justify-end">
           <button
             type="button"
             onClick={onToggleFollow}
-            className={`inline-flex min-w-32 cursor-pointer items-center justify-center gap-2 rounded-md px-5.5 py-2.5 text-sm font-semibold shadow-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-              isFollowing
-                ? "border border-primary bg-card text-primary hover:bg-muted"
-                : "gradient-accent text-primary-foreground hover:opacity-90"
-            }`}
+            className="inline-flex min-w-32 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90 cursor-pointer"
           >
             {isFollowing ? (
               <Check className="size-4" />
             ) : (
-              <UserRoundPlus className="size-5" />
+              <UserRoundPlus className="size-4" />
             )}
             {isFollowing ? "Following" : "Follow"}
           </button>
@@ -96,11 +78,13 @@ export function ProfileHeader({
           <button
             type="button"
             onClick={onMessage}
-            className="inline-flex min-w-32 cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-card px-5.5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex min-w-32 items-center justify-center gap-2 rounded-lg border border-border bg-card/90 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted cursor-pointer"
           >
-            <MessageCircle className="size-5" />
+            <MessageCircle className="size-4" />
             Message
           </button>
+
+          <EditProfile profile={profile} />
         </div>
       </div>
     </section>

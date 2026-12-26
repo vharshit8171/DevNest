@@ -1,47 +1,59 @@
 import { z } from "zod";
-import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { auth, currentUser } from "@clerk/nextjs/server";
+import { prisma } from "@/lib/prisma";
+import { isHttpUrl, LIMITS } from "@/lib/validation";
 
-// Convert empty optional form values into null.
 const optionalText = z.preprocess(
-    (value) => value === "" ? null : value,
-    z.string().trim().nullable().optional()
+    (value) => {
+        if (typeof value !== "string") return value;
+        return value.trim() === "" ? null : value.trim();
+    },
+    z.string().nullable().optional()
 );
 
-// Validate the profile information received from the frontend.
+const optionalUrl = z.preprocess(
+    (value) => {
+        if (typeof value !== "string") return value;
+        return value.trim() === "" ? null : value.trim();
+    },
+    z.string().refine(isHttpUrl, "Use a valid http or https URL").nullable().optional()
+);
+
 const profileSchema = z.object({
-    // Required fields
-    name: z.string().trim().min(1, "Name is required").max(100),
-    bio: z.string().trim().min(1, "Bio is required").max(500),
-    address: z.string().trim().min(1, "Address is required"),
-    nationality: z.string().trim().min(1, "Nationality is required"),
+    name: z.string().trim().min(1).max(LIMITS.name),
+    bio: z.string().trim().min(1).max(LIMITS.bio),
+    address: z.string().trim().min(1),
+    nationality: z.string().trim().min(1),
 
-    role: z.string().trim().min(1, "Role is required"),
-    status: z.string().trim().min(1, "Status is required"),
-    experience: z.string().trim().min(1, "Experience is required"),
-    about: z.string().trim().min(1, "About is required"),
+    role: z.string().trim().min(1),
+    status: z.string().trim().min(1),
+    experience: z.string().trim().min(1),
+    about: z.string().trim().min(1).max(LIMITS.about),
 
-    skills: z.array(z.string().trim().min(1)).min(1, "Add at least one skill"),
+    skills: z.array(z.string().trim().min(1)).min(1).max(20),
+    interests: z.array(z.string().trim().min(1)).max(20).optional().default([]),
+    imageUrls: z.array(z.string().trim().refine(isHttpUrl, "Use a valid image URL")).max(20).optional().default([]),
 
-    // Optional fields
     contactNumber: optionalText,
-    headline: optionalText,
+    headline: z.preprocess(
+        (value) => {
+            if (typeof value !== "string") return value;
+            return value.trim() === "" ? null : value.trim();
+        },
+        z.string().max(LIMITS.headline).nullable().optional()
+    ),
 
-    interests: z.array(z.string().trim().min(1)).optional().default([]),
-    imageUrls: z.array(z.url()).optional().default([]),
-
-    portfolioUrl: optionalText,
-    githubUrl: optionalText,
-    linkedinUrl: optionalText,
-    twitterUrl: optionalText,
-    youtubeUrl: optionalText,
+    portfolioUrl: optionalUrl,
+    githubUrl: optionalUrl,
+    linkedinUrl: optionalUrl,
+    twitterUrl: optionalUrl,
+    youtubeUrl: optionalUrl,
 });
 
 
 export async function POST(request: Request) {
     try {
-        // 1. Authenticate the request through Clerk.
         const { userId } = await auth();
 
         if (!userId) {
@@ -51,7 +63,6 @@ export async function POST(request: Request) {
             );
         }
 
-        // 2. Fetch the authenticated Clerk user's information.
         const clerkUser = await currentUser();
 
         if (!clerkUser) {
@@ -70,13 +81,22 @@ export async function POST(request: Request) {
             );
         }
 
-        // 3. Read and validate the submitted profile data.
-        const body = await request.json();
+        let body: unknown;
+
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json(
+                { message: "Invalid JSON request body." },
+                { status: 400 }
+            );
+        }
 
         const result = profileSchema.safeParse(body);
 
         if (!result.success) {
-            return NextResponse.json({
+            return NextResponse.json(
+                {
                     message: "Invalid profile information.",
                     errors: z.flattenError(result.error).fieldErrors,
                 },
@@ -84,30 +104,26 @@ export async function POST(request: Request) {
             );
         }
 
-        // 4. Check whether this user already exists.
         const existingUser = await prisma.user.findUnique({
-            where: {
-                clerkId: userId,
-            },
-            select: {
-                id: true,
-            },
+            where: { clerkId: userId },
+            select: { id: true },
         });
 
         if (existingUser) {
             return NextResponse.json(
-                { message: "Your profile has already been created." },
+                {
+                    code: "PROFILE_EXISTS",
+                    message: "Your profile has already been created.",
+                },
                 { status: 409 }
             );
         }
 
-        // 5. Create the user in the database.
         const newUser = await prisma.user.create({
             data: {
                 clerkId: userId,
                 email,
                 imageUrl: clerkUser.imageUrl,
-
                 ...result.data,
             },
             select: {
@@ -118,7 +134,6 @@ export async function POST(request: Request) {
             },
         });
 
-        // 6. Return the successful response.
         return NextResponse.json(
             {
                 message: "Profile created successfully.",
@@ -129,16 +144,39 @@ export async function POST(request: Request) {
     } catch (error) {
         console.error("Profile creation error:", error);
 
-        // Handle duplicate unique fields, such as email.
-        if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
+        if (
+            typeof error === "object" &&
+            error !== null &&
+            "code" in error &&
+            error.code === "P2002"
+        ) {
+            const { userId } = await auth();
+
+            const ownProfile = userId
+                ? await prisma.user.findUnique({
+                    where: { clerkId: userId },
+                    select: { id: true },
+                })
+                : null;
+
             return NextResponse.json(
-                { message: "An account with this email already exists." },
+                ownProfile
+                    ? {
+                        code: "PROFILE_EXISTS",
+                        message: "Your profile has already been created.",
+                    }
+                    : {
+                        code: "EMAIL_CONFLICT",
+                        message: "An account with this email already exists.",
+                    },
                 { status: 409 }
             );
         }
 
         return NextResponse.json(
-            { message: "Something went wrong while creating your profile." },
+            {
+                message: "Something went wrong while creating your profile.",
+            },
             { status: 500 }
         );
     }

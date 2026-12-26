@@ -1,6 +1,6 @@
+
 "use client";
 
-import { useState } from "react";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
 import Select from "../ui/Select";
@@ -8,16 +8,28 @@ import Button from "../ui/Button";
 import { ArrowLeft, ArrowRight, Lightbulb, UserRound } from "lucide-react";
 
 interface AboutYouFormProps {
+  draft: {
+    role: string;
+    status: string;
+    experience: string;
+    headline: string;
+    about: string;
+  };
+  onFieldChange: (
+    field: "role" | "status" | "experience" | "headline" | "about",
+    value: string
+  ) => void;
   onNext: () => void;
   onBack: () => void;
 }
 
-export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
-  const [role, setRole] = useState("");
-  const [status, setStatus] = useState("");
-  const [experience, setExperience] = useState("");
-  const [headline, setHeadline] = useState("");
-  const [about, setAbout] = useState("");
+export default function AboutYouForm({
+  draft,
+  onFieldChange,
+  onNext,
+  onBack,
+}: AboutYouFormProps) {
+  const { role, status, experience, headline, about } = draft;
 
   return (
     <div className="flex flex-col gap-4">
@@ -32,7 +44,7 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
           </h2>
 
           <p className="text-[13.5px] font-semibold text-muted-foreground">
-            Tell us more about your background and experience
+            Tell us more about your background and experience.
           </p>
         </div>
       </div>
@@ -48,7 +60,7 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
 
         <Select
           value={role}
-          onChange={setRole}
+          onChange={(value) => onFieldChange("role", value)}
           options={[
             "Full Stack Developer",
             "Frontend Developer",
@@ -65,7 +77,7 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
         label="Current Status"
         required
         value={status}
-        onChange={setStatus}
+        onChange={(value) => onFieldChange("status", value)}
         options={[
           "Student",
           "Working Professional",
@@ -86,7 +98,7 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
 
         <Select
           value={experience}
-          onChange={setExperience}
+          onChange={(value) => onFieldChange("experience", value)}
           options={[
             "0 - 1 Years",
             "1 - 2 Years",
@@ -100,7 +112,7 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
       <Input
         label="Headline"
         value={headline}
-        onChange={(e) => setHeadline(e.target.value)}
+        onChange={(e) => onFieldChange("headline", e.target.value)}
         placeholder="e.g. Building scalable web apps | React | Node.js"
         maxLength={80}
       />
@@ -109,7 +121,7 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
         label="About You"
         required
         value={about}
-        onChange={(e) => setAbout(e.target.value)}
+        onChange={(e) => onFieldChange("about", e.target.value)}
         placeholder="Tell us about yourself..."
         maxLength={300}
         currentLength={about.length}
@@ -131,9 +143,9 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
           </div>
 
           <p className="text-[13px] leading-5 text-gray-800/85 dark:text-muted-foreground">
-            <span className="font-semibold text-foreground">Tip:</span> Great
-            images help your profile stand out and build more meaningful
-            connections!
+            <span className="font-semibold text-foreground">Tip:</span> A
+            detailed introduction helps other developers understand your
+            background and connect with you.
           </p>
         </div>
       </div>
@@ -150,7 +162,12 @@ export default function AboutYouForm({ onNext, onBack }: AboutYouFormProps) {
 
         <Button
           onClick={onNext}
-          className="min-w-35 cursor-pointer"
+          disabled={
+            ![role, status, experience, about].every((value) =>
+              value.trim()
+            )
+          }
+          className="min-w-35 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           icon={<ArrowRight size={18} strokeWidth={1.8} />}
         >
           Continue

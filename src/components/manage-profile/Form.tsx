@@ -1,6 +1,8 @@
+
 "use client";
 
-import { useState } from "react";
+import { useUser } from "@clerk/nextjs";
+import { LIMITS } from "@/lib/validation";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
 import Button from "../ui/Button";
@@ -17,6 +19,17 @@ import {
 } from "lucide-react";
 
 interface BasicInfoFormProps {
+  draft: {
+    name: string;
+    bio: string;
+    address: string;
+    nationality: string;
+    contactNumber: string;
+  };
+  onFieldChange: (
+    field: "name" | "bio" | "address" | "nationality" | "contactNumber",
+    value: string
+  ) => void;
   onNext: () => void;
 }
 
@@ -43,13 +56,22 @@ function GoogleIcon({ size = 26 }: { size?: number }) {
   );
 }
 
-export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
-  const [fullName, setFullName] = useState("");
-  const [email, setEmail] = useState("");
-  const [bio, setBio] = useState("");
-  const [location, setLocation] = useState("");
-  const [nationality, setNationality] = useState("");
-  const [contactNumber, setContactNumber] = useState("");
+export default function BasicInfoForm({
+  draft,
+  onFieldChange,
+  onNext,
+}: BasicInfoFormProps) {
+  const { user } = useUser();
+
+  const {
+    name: fullName,
+    bio,
+    address: location,
+    nationality,
+    contactNumber,
+  } = draft;
+
+  const email = user?.primaryEmailAddress?.emailAddress ?? "";
 
   return (
     <div className="flex flex-col gap-6">
@@ -65,7 +87,7 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
             </h2>
 
             <p className="text-[13.5px] font-semibold text-muted-foreground">
-              Tell us about yourself
+              Tell us about yourself.
             </p>
           </div>
         </div>
@@ -77,11 +99,11 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
 
           <div className="flex flex-col gap-0.5">
             <span className="text-[13.5px] font-medium text-gray-300 dark:text-foreground leading-none">
-              Signed in with Google
+              Signed in as
             </span>
 
             <span className="text-[12.5px] text-gray-300 dark:text-muted-foreground">
-              harshit.verma@gmail.com
+              {email}
             </span>
           </div>
         </div>
@@ -91,7 +113,7 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
         <div className="relative">
           <div className="w-22 h-22 rounded-full overflow-hidden bg-muted border-2 border-border">
             <Image
-              src="/images/avatars/avatar-4.jpg"
+              src={user?.imageUrl ?? "/images/avatars/avatar-4.jpg"}
               alt="Profile"
               width={88}
               height={88}
@@ -106,12 +128,11 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
 
         <div className="flex flex-col gap-0.5 pt-1">
           <h3 className="text-[18px] font-semibold text-foreground">
-            Harshit Verma
+            {fullName || "Your name"}
           </h3>
 
           <p className="text-[13.5px] font-semibold text-muted-foreground leading-5 max-w-90">
-            This is your Google profile. To change your photo, update it from
-            your Google account.
+            This photo comes from your sign-in account.
           </p>
         </div>
       </div>
@@ -121,7 +142,7 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
           label="Full Name"
           required
           value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
+          onChange={(e) => onFieldChange("name", e.target.value)}
           placeholder="Enter your full name"
           icon={<User size={19} strokeWidth={1.5} />}
         />
@@ -130,7 +151,7 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
           label="Email"
           required
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          readOnly
           placeholder="Enter your email"
           icon={<AtSign size={19} strokeWidth={1.5} />}
         />
@@ -140,9 +161,9 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
         label="Bio"
         required
         value={bio}
-        onChange={(e) => setBio(e.target.value)}
+        onChange={(e) => onFieldChange("bio", e.target.value)}
         placeholder="Tell us about yourself"
-        maxLength={160}
+        maxLength={LIMITS.bio}
         currentLength={bio.length}
       />
 
@@ -151,14 +172,14 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
           label="Address / Location"
           required
           value={location}
-          onChange={(e) => setLocation(e.target.value)}
+          onChange={(e) => onFieldChange("address", e.target.value)}
           placeholder="Enter your location"
           icon={<MapPin size={19} strokeWidth={1.5} />}
           rightElement={
             location ? (
               <button
                 type="button"
-                onClick={() => setLocation("")}
+                onClick={() => onFieldChange("address", "")}
                 className="text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Clear location"
               >
@@ -172,7 +193,7 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
           label="Nationality"
           required
           value={nationality}
-          onChange={(e) => setNationality(e.target.value)}
+          onChange={(e) => onFieldChange("nationality", e.target.value)}
           placeholder="Enter your nationality"
           icon={<Flag size={19} strokeWidth={1.5} />}
         />
@@ -180,7 +201,7 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
         <Input
           label="Contact Number"
           value={contactNumber}
-          onChange={(e) => setContactNumber(e.target.value)}
+          onChange={(e) => onFieldChange("contactNumber", e.target.value)}
           placeholder="Enter your contact number"
           icon={<Phone size={19} strokeWidth={1.5} />}
         />
@@ -189,7 +210,12 @@ export default function BasicInfoForm({ onNext }: BasicInfoFormProps) {
       <div className="flex justify-end pt-5 mt-0.5 border-t border-border">
         <Button
           onClick={onNext}
-          className="min-w-35 cursor-pointer"
+          disabled={
+            ![fullName, bio, location, nationality].every((value) =>
+              value.trim()
+            )
+          }
+          className="min-w-35 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
           icon={<ArrowRight size={20} strokeWidth={1.8} />}
         >
           Continue

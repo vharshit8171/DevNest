@@ -9,7 +9,7 @@ import { FeaturesSection } from "@/components/home/FeaturesSection";
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <Navbar />
+      <Navbar variant="landing" />
       <Hero />
       <FeaturesSection />
       <StatsBar />
